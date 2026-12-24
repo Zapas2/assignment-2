@@ -1,0 +1,75 @@
+// UML class diagram for the Vehicle Management System.
+// Regenerate the PNG with:  dot -Tpng docs/uml-diagram.dot -o docs/uml-diagram.png
+digraph UML {
+  graph [rankdir=BT, fontname="DejaVu Sans", bgcolor="white", pad=0.4, nodesep=0.6, ranksep=0.8, dpi=150];
+  node  [shape=plain, fontname="DejaVu Sans Mono", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10];
+
+  Vehicle [label=<
+   <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EEF3FB">
+    <tr><td bgcolor="#C9D8F0"><i>&lt;&lt;abstract&gt;&gt;</i><br/><b><i>Vehicle</i></b></td></tr>
+    <tr><td align="left" balign="left">+ MIN_YEAR : int = 1886 {static}<br/>+ MAX_YEAR : int = 2027 {static}<br/># brand : String<br/># year : int<br/>~ engineRunning : boolean<br/>- driver : Driver</td></tr>
+    <tr><td align="left" balign="left">+ Vehicle(brand, year)<br/>+ Vehicle(brand, year, driverName, licenseNumber)<br/><i>+ startEngine() : void</i><br/><i>+ stopEngine() : void</i><br/>+ displayInfo() : void<br/>+ displayDriverInfo() : void<br/>+ assignDriver(Driver) : void<br/>+ getDriver() : Driver<br/>+ hasDriver() : boolean<br/>+ getVehicleType() : String<br/>+ getBrand() / getYear() / isEngineRunning()</td></tr>
+   </table>>];
+
+  Car [label=<
+   <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F4F8EE">
+    <tr><td bgcolor="#D6E6C3"><b>Car</b></td></tr>
+    <tr><td align="left" balign="left">- doors : int<br/>- fuelType : String</td></tr>
+    <tr><td align="left" balign="left">+ Car(brand, year, doors, fuelType)<br/>+ startEngine() : void<br/>+ stopEngine() : void<br/>+ displayInfo() : void<br/>+ getDoors() / getFuelType()</td></tr>
+   </table>>];
+
+  ElectricCar [label=<
+   <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F4F8EE">
+    <tr><td bgcolor="#D6E6C3"><b>ElectricCar</b></td></tr>
+    <tr><td align="left" balign="left">- batteryKwh : int</td></tr>
+    <tr><td align="left" balign="left">+ ElectricCar(brand, year, doors, batteryKwh)<br/>+ startEngine() : void<br/>+ stopEngine() : void<br/>+ displayInfo() : void<br/>+ getBatteryKwh() : int</td></tr>
+   </table>>];
+
+  Motorcycle [label=<
+   <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F4F8EE">
+    <tr><td bgcolor="#D6E6C3"><b>Motorcycle</b></td></tr>
+    <tr><td align="left" balign="left">- hasSidecar : boolean</td></tr>
+    <tr><td align="left" balign="left">+ Motorcycle(brand, year, hasSidecar)<br/>+ Motorcycle(brand, year, hasSidecar,<br/>             driverName, licenseNumber)<br/>+ startEngine() : void<br/>+ stopEngine() : void<br/>+ displayInfo() : void<br/>+ hasSidecar() : boolean</td></tr>
+   </table>>];
+
+  Truck [label=<
+   <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F4F8EE">
+    <tr><td bgcolor="#D6E6C3"><b>Truck</b></td></tr>
+    <tr><td align="left" balign="left">- capacity : double<br/>- numAxles : int</td></tr>
+    <tr><td align="left" balign="left">+ Truck(brand, year, capacity, numAxles)<br/>+ startEngine() : void<br/>+ stopEngine() : void<br/>+ displayInfo() : void<br/>+ getCapacity() / getNumAxles()</td></tr>
+   </table>>];
+
+  Driver [label=<
+   <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FBF3E8">
+    <tr><td bgcolor="#F0D9B5"><b>Driver</b></td></tr>
+    <tr><td align="left" balign="left">- name : String<br/>- licenseNumber : String</td></tr>
+    <tr><td align="left" balign="left">+ Driver(name, licenseNumber)<br/>+ displayDriverInfo() : void<br/>+ getName() / setName()<br/>+ getLicenseNumber() / setLicenseNumber()</td></tr>
+   </table>>];
+
+  Main [label=<
+   <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F2F2F2">
+    <tr><td bgcolor="#DDDDDD"><b>Main</b></td></tr>
+    <tr><td align="left" balign="left">+ main(String[]) : void {static}<br/>+ countVehiclesFor(Vehicle[], Driver) : int {static}</td></tr>
+   </table>>];
+
+  // Inheritance (hollow triangle points to the superclass)
+  edge [arrowhead=empty, style=solid, color="#3B5B92"];
+  Car -> Vehicle; Motorcycle -> Vehicle; Truck -> Vehicle;
+  ElectricCar -> Car [label="  multi-level"];
+
+  // Vehicle has a Driver
+  edge [arrowhead=none, arrowtail=odiamond, dir=back, color="#B07A2A", style=solid];
+  Vehicle -> Driver [taillabel="0..*", headlabel="0..1", label="  has-a\n  (shared: aggregation)", constraint=false];
+
+  // Main uses Vehicle[] array
+  edge [arrowhead=vee, arrowtail=none, dir=forward, style=dashed, color="#777777", label=""];
+  Main -> Vehicle [label="  uses Vehicle[]", constraint=false];
+
+  { rank=same; Vehicle; Driver; }
+  { rank=same; Car; Motorcycle; Truck; Main; }
+
+  labelloc="b";
+  fontsize=10;
+  label="Legend:  + public   - private   # protected   ~ default (package)   italic = abstract   hollow triangle = inheritance   hollow diamond = aggregation (has-a)";
+}
