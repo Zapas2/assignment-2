@@ -9,7 +9,7 @@
  */
 public class ElectricCar extends Car {
 
-    private int batteryKwh;
+    private final int batteryKwh;
 
     /**
      * @param batteryKwh battery size in kilowatt-hours (must be greater than 0)

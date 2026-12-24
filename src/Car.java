@@ -3,8 +3,8 @@
  */
 public class Car extends Vehicle {
 
-    private int doors;
-    private String fuelType;
+    private final int doors;
+    private final String fuelType;
 
     /**
      * @param doors    number of doors (2 to 5)

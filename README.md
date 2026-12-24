@@ -105,6 +105,7 @@ Every override sets `engineRunning`, so `isEngineRunning()` reports the real sta
 | `protected` | `Vehicle.brand`, `Vehicle.year` | Subclasses need them in their own messages (`brand + " truck: ..."`) without a getter, while other classes outside the package can't change them. |
 | default (no modifier) | `Vehicle.engineRunning` | Visible only inside the package. Subclasses (same package) update it; it is not part of the public interface. |
 | `public` | Classes, constructors, methods | The operations other classes are meant to use. |
+| `final` (with the above) | `brand`, `year` and every subclass field (`doors`, `fuelType`, `hasSidecar`, `capacity`, `numAxles`, `batteryKwh`) | These values are fixed once the vehicle is built ("minimize mutability"). Subclasses can read `brand` and `year` but can never change them. Only `engineRunning` and `driver` change over time. |
 
 > Note: in Java, `protected` also grants access to every class in the **same package**. Because this project uses the default package, `Main` could technically read `brand` directly. It never does; it always uses `getBrand()`. In a larger project each class group would go into its own package to make the difference between `protected` and default access fully visible.
 

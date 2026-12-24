@@ -27,8 +27,8 @@ public abstract class Vehicle {
     /** Latest model year we accept (next year's models are sold early). */
     public static final int MAX_YEAR = 2027;
 
-    protected String brand;
-    protected int year;
+    protected final String brand;
+    protected final int year;
 
     /** Package-private (default access): subclasses in this package update it. */
     boolean engineRunning;

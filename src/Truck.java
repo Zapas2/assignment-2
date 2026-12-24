@@ -3,8 +3,8 @@
  */
 public class Truck extends Vehicle {
 
-    private double capacity;   // cargo capacity in tonnes
-    private int numAxles;
+    private final double capacity;   // cargo capacity in tonnes
+    private final int numAxles;
 
     /**
      * @param capacity cargo capacity in tonnes (must be greater than 0)

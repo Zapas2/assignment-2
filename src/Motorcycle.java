@@ -3,7 +3,7 @@
  */
 public class Motorcycle extends Vehicle {
 
-    private boolean hasSidecar;
+    private final boolean hasSidecar;
 
     public Motorcycle(String brand, int year, boolean hasSidecar) {
         super(brand, year);   // constructor chaining
