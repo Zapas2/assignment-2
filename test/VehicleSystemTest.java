@@ -96,20 +96,20 @@ public class VehicleSystemTest {
 
     private static void testDriverRelationships() {
         section("Driver-Vehicle relationships");
-        Driver shared = new Driver("Aidar Seitkali", "KZ-DL-482913");
+        Driver shared = new Driver("Masha Mashova", "KZ-DL-482913");
         Car car = new Car("Toyota", 2021, 4, "Hybrid");
         Truck truck = new Truck("Volvo", 2018, 18.5, 3);
         car.assignDriver(shared);
         truck.assignDriver(shared);
         check("aggregation: same Driver object on two vehicles", car.getDriver() == truck.getDriver());
 
-        shared.setName("Aidar S.");
+        shared.setName("Masha M.");
         check("aggregation: change to driver visible from both vehicles",
-                car.getDriver().getName().equals("Aidar S.") && truck.getDriver().getName().equals("Aidar S."));
+                car.getDriver().getName().equals("Masha M.") && truck.getDriver().getName().equals("Masha M."));
 
-        Motorcycle owned = new Motorcycle("Harley-Davidson", 2019, true, "Yerlan Abenov", "KZ-DL-155820");
+        Motorcycle owned = new Motorcycle("Harley-Davidson", 2019, true, "Mesha Meshova", "KZ-DL-155820");
         check("composition: vehicle created its own Driver",
-                owned.hasDriver() && owned.getDriver().getName().equals("Yerlan Abenov"));
+                owned.hasDriver() && owned.getDriver().getName().equals("Mesha Meshova"));
 
         car.assignDriver(null);
         check("driver can be removed", !car.hasDriver());
@@ -160,7 +160,7 @@ public class VehicleSystemTest {
         check("rejects 1 axle", throwsError(() -> new Truck("MAN", 2015, 10.0, 1)));
         check("rejects zero capacity", throwsError(() -> new Truck("Scania", 2016, 0, 2)));
         check("rejects blank brand", throwsError(() -> new Motorcycle(" ", 2020, false)));
-        check("rejects blank license", throwsError(() -> new Driver("Arman", "")));
+        check("rejects blank license", throwsError(() -> new Driver("Musha Mushova", "")));
         check("rejects zero battery", throwsError(() -> new ElectricCar("BYD", 2024, 4, 0)));
     }
 
@@ -169,7 +169,7 @@ public class VehicleSystemTest {
     // ---------------------------------------------------------------
 
     private static int countShared() {
-        Driver d = new Driver("Dana Bekova", "KZ-DL-730154");
+        Driver d = new Driver("Misha Mishova", "KZ-DL-730154");
         Car a = new Car("Toyota", 2021, 4, "Hybrid");
         Truck b = new Truck("Volvo", 2018, 18.5, 3);
         a.assignDriver(d);

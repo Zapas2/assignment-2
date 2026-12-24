@@ -20,10 +20,10 @@ public class Main {
         // -----------------------------------------------------------
         printHeader("1. Creating drivers");
 
-        Driver aidar = new Driver("Aidar Seitkali", "KZ-DL-482913");
-        Driver dana = new Driver("Dana Bekova", "KZ-DL-730154");
-        aidar.displayDriverInfo();
-        dana.displayDriverInfo();
+        Driver masha = new Driver("Masha Mashova", "KZ-DL-482913");
+        Driver misha = new Driver("Misha Mishova", "KZ-DL-730154");
+        masha.displayDriverInfo();
+        misha.displayDriverInfo();
 
         // -----------------------------------------------------------
         // 2. Vehicles and driver assignment
@@ -35,16 +35,16 @@ public class Main {
         Truck volvo = new Truck("Volvo", 2018, 18.5, 3);
 
         // Composition: this motorcycle creates and owns its Driver.
-        Motorcycle harley = new Motorcycle("Harley-Davidson", 2019, true, "Yerlan Abenov", "KZ-DL-155820");
+        Motorcycle harley = new Motorcycle("Harley-Davidson", 2019, true, "Mesha Meshova", "KZ-DL-155820");
 
         // No driver yet, used to show safe handling of null references.
         Motorcycle yamaha = new Motorcycle("Yamaha", 2022, false);
 
         // Aggregation: existing drivers are linked to vehicles.
-        // Aidar is shared by two vehicles.
-        toyota.assignDriver(aidar);
-        volvo.assignDriver(aidar);
-        tesla.assignDriver(dana);
+        // Masha is shared by two vehicles.
+        toyota.assignDriver(masha);
+        volvo.assignDriver(masha);
+        tesla.assignDriver(misha);
 
         System.out.println("  Toyota  -> " + toyota.getDriver().getName() + " (shared driver, aggregation)");
         System.out.println("  Volvo   -> " + volvo.getDriver().getName() + " (shared driver, aggregation)");
@@ -91,7 +91,7 @@ public class Main {
 
         System.out.println();
         System.out.println("Vehicles per driver (aggregation: one driver, many vehicles):");
-        Driver[] drivers = {aidar, dana, harley.getDriver()};
+        Driver[] drivers = {masha, misha, harley.getDriver()};
         for (Driver d : drivers) {
             System.out.println("  " + d.getName() + ": " + countVehiclesFor(fleet, d) + " vehicle(s)");
         }
@@ -106,7 +106,7 @@ public class Main {
         tryCreate("Truck with 1 axle", () -> new Truck("MAN", 2015, 10.0, 1));
         tryCreate("Truck with 0 t capacity", () -> new Truck("Scania", 2016, 0, 2));
         tryCreate("Vehicle with blank brand", () -> new Motorcycle("  ", 2020, false));
-        tryCreate("Driver with no license", () -> new Driver("Arman", ""));
+        tryCreate("Driver with no license", () -> new Driver("Musha Mushova", ""));
 
         System.out.println();
         System.out.println(LINE);

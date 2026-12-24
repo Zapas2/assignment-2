@@ -43,7 +43,7 @@ The program simulates a company fleet. It can:
 | **Method overriding** | Each subclass overrides `startEngine()`, `stopEngine()` and `displayInfo()` with `@Override`. |
 | **Polymorphism** | The loop calls `v.startEngine()` on a `Vehicle` reference, and Java runs the version of the real object (Car, Truck, ...). |
 | **Composition** | A `Motorcycle` can be created with driver details; the `Vehicle` constructor then creates its own `Driver` object inside the vehicle. |
-| **Aggregation** | An existing `Driver` is linked with `assignDriver(...)`. The same driver (Aidar) is shared by the Toyota and the Volvo, and exists independently of them. |
+| **Aggregation** | An existing `Driver` is linked with `assignDriver(...)`. The same driver (Masha) is shared by the Toyota and the Volvo, and exists independently of them. |
 | **Encapsulation** | Subclass fields and `Vehicle.driver` are `private`; `brand` and `year` are `protected`; values are validated in constructors. |
 | **Arrays of objects** | `Vehicle[] fleet` stores five different vehicle types plus one empty (`null`) slot. |
 
@@ -113,8 +113,8 @@ Every override sets `engineRunning`, so `isEngineRunning()` reports the real sta
 
 `Driver` has two private fields, `name` and `licenseNumber`, a validating constructor, getters/setters and `displayDriverInfo()`.
 
-- **Composition (has-a, owned):** `new Motorcycle("Harley-Davidson", 2019, true, "Yerlan Abenov", "KZ-DL-155820")` passes driver details to `Vehicle`'s constructor, which runs `this.driver = new Driver(...)`. That Driver object is created inside the vehicle and no other object holds it.
-- **Aggregation (has-a, shared):** `toyota.assignDriver(aidar)` and `volvo.assignDriver(aidar)` link the **same** `Driver` object to two vehicles. Aidar was created before the vehicles and keeps existing if a vehicle drops him with `assignDriver(null)`. `Main.countVehiclesFor(...)` confirms Aidar drives 2 vehicles.
+- **Composition (has-a, owned):** `new Motorcycle("Harley-Davidson", 2019, true, "Mesha Meshova", "KZ-DL-155820")` passes driver details to `Vehicle`'s constructor, which runs `this.driver = new Driver(...)`. That Driver object is created inside the vehicle and no other object holds it.
+- **Aggregation (has-a, shared):** `toyota.assignDriver(masha)` and `volvo.assignDriver(masha)` link the **same** `Driver` object to two vehicles. Masha was created before the vehicles and keeps existing if a vehicle drops her with `assignDriver(null)`. `Main.countVehiclesFor(...)` confirms Masha drives 2 vehicles.
 - **Null safety:** the Yamaha has no driver, so `displayDriverInfo()` prints `(none assigned)` instead of throwing a `NullPointerException`. The main loop also skips the empty `fleet[5]` slot.
 
 ---
@@ -125,8 +125,8 @@ Every override sets `engineRunning`, so `isEngineRunning()` reports the real sta
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Zapas2/assignment2-vehicle-system.git
-cd assignment2-vehicle-system
+git clone https://github.com/Zapas2/assignment-2.git
+cd assignment-2
 
 # 2. Compile and run the program
 cd src
@@ -149,7 +149,7 @@ Compiled `.class` files and the `out/` folder are listed in `.gitignore`.
 
 ### 1. Drivers and driver assignment
 
-Two independent drivers are created. Aidar is assigned to two vehicles (aggregation), while the Harley-Davidson creates its own driver (composition). The Yamaha has no driver yet.
+Two independent drivers are created. Masha is assigned to two vehicles (aggregation), while the Harley-Davidson creates its own driver (composition). The Yamaha has no driver yet.
 
 ![Drivers and assignment](docs/screenshots/01-drivers-and-assignment.png)
 
