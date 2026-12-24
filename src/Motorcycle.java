@@ -10,6 +10,15 @@ public class Motorcycle extends Vehicle {
         this.hasSidecar = hasSidecar;
     }
 
+    /**
+     * Creates a motorcycle that owns its own Driver (composition).
+     */
+    public Motorcycle(String brand, int year, boolean hasSidecar,
+                      String driverName, String licenseNumber) {
+        super(brand, year, driverName, licenseNumber);   // Vehicle creates the Driver
+        this.hasSidecar = hasSidecar;
+    }
+
     @Override
     public void startEngine() {
         engineRunning = true;

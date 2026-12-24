@@ -7,7 +7,14 @@
  * abstract methods that every subclass must override, while sharing the
  * common data (brand, year) and the concrete displayInfo() method.
  *
+ * Every vehicle has a Driver (a "has-a" relationship):
+ *   - composition: the vehicle creates its own Driver in the constructor
+ *     that takes driver details, so that Driver belongs to this vehicle;
+ *   - aggregation: an existing Driver is passed in with assignDriver(),
+ *     so the same Driver can be shared by several vehicles.
+ *
  * Access levels used in this class:
+ *   private    driver          - only reachable through methods
  *   protected  brand, year     - visible to subclasses (and the package)
  *   (default)  engineRunning   - visible only inside this package
  *   public     methods         - the interface other classes use
@@ -26,6 +33,9 @@ public abstract class Vehicle {
     /** Package-private (default access): subclasses in this package update it. */
     boolean engineRunning;
 
+    /** Private: changed only through assignDriver(). Can be null (no driver yet). */
+    private Driver driver;
+
     /**
      * Creates a vehicle. Subclasses call this with super(brand, year).
      *
@@ -42,6 +52,16 @@ public abstract class Vehicle {
         this.brand = brand.trim();
         this.year = year;
         this.engineRunning = false;
+        this.driver = null;
+    }
+
+    /**
+     * Creates a vehicle together with its own Driver (composition):
+     * the Driver object is created here, inside the vehicle.
+     */
+    public Vehicle(String brand, int year, String driverName, String licenseNumber) {
+        this(brand, year);   // reuse the validation in the main constructor
+        this.driver = new Driver(driverName, licenseNumber);
     }
 
     // ---------------------------------------------------------------
@@ -59,6 +79,35 @@ public abstract class Vehicle {
     /** Prints the vehicle's brand and year. Subclasses extend it with super.displayInfo(). */
     public void displayInfo() {
         System.out.println("  " + getVehicleType() + " | Brand: " + brand + " | Year: " + year);
+    }
+
+    /**
+     * Shows who drives this vehicle. Safe when no driver is assigned.
+     */
+    public void displayDriverInfo() {
+        if (driver == null) {
+            System.out.println("  Driver: (none assigned)");
+        } else {
+            driver.displayDriverInfo();
+        }
+    }
+
+    /**
+     * Links an existing Driver to this vehicle (aggregation). The same
+     * Driver may be assigned to several vehicles. Pass null to remove
+     * the current driver.
+     */
+    public void assignDriver(Driver driver) {
+        this.driver = driver;
+    }
+
+    /** @return the assigned driver, or null if there is none */
+    public Driver getDriver() {
+        return driver;
+    }
+
+    public boolean hasDriver() {
+        return driver != null;
     }
 
     /** @return the class name, e.g. "Car" or "Truck" */
