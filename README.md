@@ -1,8 +1,7 @@
-# Assignment 2: Vehicle Management System
+# Assignment 2
 
-**Course:** Object-Oriented Programming (Java)
+**Course:** Object-Oriented Programming
 **Student:** Nurlybay Nurkhat, group BDA2605
-**Version:** v1.0
 
 A Java console application that models a small vehicle fleet. It uses an **abstract superclass** (`Vehicle`), several **subclasses** that override its abstract methods (`Car`, `Motorcycle`, `Truck` and the bonus `ElectricCar`), and a `Driver` class that is linked to vehicles through **composition** and **aggregation**. All vehicles are processed together in one `Vehicle[]` array.
 
@@ -125,7 +124,7 @@ Every override sets `engineRunning`, so `isEngineRunning()` reports the real sta
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Zapas2/assignment2-vehicle-system.git
+git clone https://github.com/Zapas2/assignment-2.git
 cd assignment2-vehicle-system
 
 # 2. Compile and run the program
